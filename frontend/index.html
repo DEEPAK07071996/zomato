@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Restaurant recommendations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=intro" />
+  </head>
+  <body>
+    <div id="intro" class="intro">
+      <video id="intro-video" class="intro-video" autoplay playsinline preload="auto" poster="videos/cooking-poster.jpg">
+        <source src="videos/cooking-intro.mp4" type="video/mp4" />
+      </video>
+      <div class="intro-shade" aria-hidden="true"></div>
+      <button id="intro-sound" class="intro-sound" type="button" hidden>Hear the sizzle</button>
+      <button id="intro-welcome" class="intro-welcome" type="button" hidden>
+        <span class="intro-kicker">The pan is hot</span>
+        <span class="intro-title">Welcome</span>
+        <span class="intro-hint">Click to continue</span>
+      </button>
+    </div>
+
+    <main class="page">
+      <section id="screen-preferences">
+        <header class="masthead">
+          <p class="eyebrow">From the catalog</p>
+          <h1 id="page-title" tabindex="-1">Restaurant recommendations</h1>
+          <p class="lede">
+            Choose a location, budget, and cuisine. Each result is a real restaurant from the cleaned table, with a short explanation of why it fits. All locations searches every area for that cuisine and shows where to go.
+          </p>
+        </header>
+
+        <p id="status" class="status" role="status" hidden></p>
+
+        <div class="layout">
+          <form id="preference-form" class="panel">
+            <div class="field">
+              <label for="location">Location</label>
+              <div class="select-wrap">
+                <select id="location" name="location" required>
+                  <option value="" selected disabled>Select a location</option>
+                </select>
+              </div>
+              <p id="location-hint" class="hint" hidden>
+                Pick a cuisine. Each result names the area, so you can go to that restaurant.
+              </p>
+            </div>
+
+            <div class="field">
+              <label for="cuisine">Cuisine</label>
+              <div class="combo">
+                <input
+                  id="cuisine"
+                  name="cuisine"
+                  type="text"
+                  required
+                  maxlength="80"
+                  autocomplete="off"
+                  placeholder="Type a cuisine, such as Chinese"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="cuisine-list"
+                  aria-haspopup="listbox"
+                />
+                <ul id="cuisine-list" class="combo-list" role="listbox" hidden></ul>
+              </div>
+            </div>
+
+            <fieldset class="budget">
+              <legend>Budget</legend>
+              <div class="budget-options">
+                <label class="choice">
+                  <input type="radio" name="budget" value="low" required />
+                  <span class="choice-text">
+                    <span class="choice-name">Low</span>
+                    <span class="choice-range" id="range-low">≤ 500</span>
+                  </span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="budget" value="medium" checked required />
+                  <span class="choice-text">
+                    <span class="choice-name">Medium</span>
+                    <span class="choice-range" id="range-medium">≤ 1,500</span>
+                  </span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="budget" value="high" required />
+                  <span class="choice-text">
+                    <span class="choice-name">High</span>
+                    <span class="choice-range" id="range-high">above 1,500</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="min-rating">Minimum rating</label>
+                <output id="rating-value" for="min-rating">4.0</output>
+              </div>
+              <input
+                id="min-rating"
+                name="min_rating"
+                type="range"
+                min="0"
+                max="5"
+                step="0.1"
+                value="4.0"
+              />
+              <p class="hint">From 0 to 5, in steps of 0.1</p>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="preferences">Additional preferences <span class="optional">optional</span></label>
+                <span id="pref-count" class="count">0 / 300</span>
+              </div>
+              <textarea
+                id="preferences"
+                name="additional_preferences"
+                maxlength="300"
+                rows="2"
+                placeholder="Family-friendly, quick service"
+              ></textarea>
+            </div>
+
+            <button id="submit-button" type="submit" disabled>Show recommendations</button>
+          </form>
+
+          <aside class="sidebar">
+            <div class="sidebar-head">
+              <h2>Cuisines Recommendation</h2>
+              <p>Top 10 in Bangalore, ranked by rating</p>
+            </div>
+            <div id="sidebar-cuisine-list" class="cuisine-list">
+              <button class="cuisine-row" type="button" data-cuisine="Italian" aria-pressed="false">
+                <img src="images/italian-pizza.jpg" alt="" />
+                <span>Italian</span>
+              </button>
+              <button class="cuisine-row" type="button" data-cuisine="American" aria-pressed="false">
+                <img src="images/burger.jpg" alt="" />
+                <span>American</span>
+              </button>
+              <button class="cuisine-row" type="button" data-cuisine="Japanese" aria-pressed="false">
+                <img src="images/sushi.jpg" alt="" />
+                <span>Japanese</span>
+              </button>
+              <button class="cuisine-row" type="button" data-cuisine="Korean" aria-pressed="false">
+                <img src="images/noodles.jpg" alt="" />
+                <span>Korean</span>
+              </button>
+              <button class="cuisine-row" type="button" data-cuisine="Desserts" aria-pressed="false">
+                <img src="images/dessert-lava-cake.jpg" alt="" />
+                <span>Desserts</span>
+              </button>
+              <button class="cuisine-row" type="button" data-cuisine="Traditional South Indian Breakfast" aria-pressed="false">
+                <img src="images/south-indian-idli.jpg" alt="" />
+                <span>Traditional South Indian Breakfast</span>
+              </button>
+              <button class="cuisine-row" type="button" data-cuisine="North Indian" aria-pressed="false">
+                <img src="images/north-indian.jpg" alt="" />
+                <span>North Indian</span>
+              </button>
+              <button class="cuisine-row" type="button" data-cuisine="South Indian" aria-pressed="false">
+                <img src="images/south-indian-dosa.jpg" alt="" />
+                <span>South Indian</span>
+              </button>
+              <button class="cuisine-row" type="button" data-cuisine="Beverages" aria-pressed="false">
+                <img src="images/bubble-tea.jpg" alt="" />
+                <span>Beverages</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="screen-results" hidden>
+        <button id="back-button" class="back-button" type="button">Back to preferences</button>
+        <h2 id="results-heading" class="results-heading" tabindex="-1">Recommendations</h2>
+        <p id="results-loading" class="loading" hidden>Finding restaurants…</p>
+        <p id="error" class="error" role="alert" hidden></p>
+        <div id="results" class="results">
+          <p id="summary" class="summary" hidden></p>
+          <div id="cards" class="cards"></div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const form = document.getElementById("preference-form");
+      const preferencesScreen = document.getElementById("screen-preferences");
+      const resultsScreen = document.getElementById("screen-results");
+      const backButton = document.getElementById("back-button");
+      const loadingEl = document.getElementById("results-loading");
+      const pageTitle = document.getElementById("page-title");
+      const statusEl = document.getElementById("status");
+      const errorEl = document.getElementById("error");
+      const resultsEl = document.getElementById("results");
+      const resultsHeading = document.getElementById("results-heading");
+      const summaryEl = document.getElementById("summary");
+      const cardsEl = document.getElementById("cards");
+      const locationSelect = document.getElementById("location");
+      const locationHint = document.getElementById("location-hint");
+      const cuisineInput = document.getElementById("cuisine");
+      const cuisineList = document.getElementById("cuisine-list");
+      let cuisineNames = [];
+      let activeCuisineIndex = -1;
+      const ratingInput = document.getElementById("min-rating");
+      const ratingOutput = document.getElementById("rating-value");
+      const preferencesInput = document.getElementById("preferences");
+      const prefCount = document.getElementById("pref-count");
+      const submitButton = document.getElementById("submit-button");
+
+      const DEFAULT_LOW = 500;
+      const DEFAULT_MEDIUM = 1500;
+
+      let tableReady = false;
+      let inFlight = false;
+
+      locationSelect.addEventListener("change", syncLocationHint);
+      ratingInput.addEventListener("input", syncRating);
+      preferencesInput.addEventListener("input", syncPreferenceCount);
+      cuisineInput.addEventListener("focus", openCuisineList);
+      cuisineInput.addEventListener("click", openCuisineList);
+      cuisineInput.addEventListener("input", () => {
+        openCuisineList();
+        syncFeaturedCuisine();
+      });
+      cuisineInput.addEventListener("keydown", onCuisineKeydown);
+      cuisineInput.addEventListener("blur", () => {
+        window.setTimeout(closeCuisineList, 0);
+      });
+      cuisineList.addEventListener("mousedown", (event) => {
+        event.preventDefault();
+        const option = event.target.closest("[role='option']");
+        if (!option) return;
+        selectCuisine(option.textContent);
+      });
+      cuisineList.addEventListener("mousemove", (event) => {
+        const option = event.target.closest("[role='option']");
+        if (!option) return;
+        const index = Number(option.dataset.index);
+        if (index !== activeCuisineIndex) {
+          activeCuisineIndex = index;
+          syncActiveCuisine();
+        }
+      });
+      form.addEventListener("submit", onSubmit);
+      document.getElementById("sidebar-cuisine-list").addEventListener("click", (event) => {
+        const row = event.target.closest(".cuisine-row");
+        if (!row) return;
+        showTopCuisine(row.dataset.cuisine);
+      });
+      backButton.addEventListener("click", () => {
+        if (history.state && history.state.screen === "results") history.back();
+        else showScreen("preferences");
+      });
+      window.addEventListener("popstate", () => {
+        showScreen(history.state && history.state.screen === "results" ? "results" : "preferences");
+      });
+      syncRating();
+      syncPreferenceCount();
+      applyBudgetRanges(DEFAULT_LOW, DEFAULT_MEDIUM);
+      loadPage();
+
+      function syncRating() {
+        ratingOutput.textContent = formatRating(ratingInput.value);
+      }
+
+      function syncPreferenceCount() {
+        prefCount.textContent = `${preferencesInput.value.length} / 300`;
+      }
+
+      function syncSubmit() {
+        submitButton.disabled = !tableReady || inFlight;
+        submitButton.textContent = inFlight ? "Finding restaurants…" : "Show recommendations";
+      }
+
+      async function loadPage() {
+        tableReady = false;
+        syncSubmit();
+        try {
+          const healthResponse = await fetch("/health");
+          if (!healthResponse.ok) {
+            setStatus(await errorMessage(healthResponse), true);
+            return;
+          }
+          const health = await healthResponse.json();
+          applyBudgetRanges(health.budget_low_max, health.budget_medium_max);
+          if (!health.table_loaded) {
+            const detail = health.detail || "Restaurant table is not loaded";
+            const message = detail.includes("prepare_data.py")
+              ? detail
+              : `${detail}. Run scripts/prepare_data.py.`;
+            setStatus(message, true);
+            return;
+          }
+
+          const filtersResponse = await fetch("/filters");
+          if (!filtersResponse.ok) {
+            setStatus(await errorMessage(filtersResponse), true);
+            return;
+          }
+          const filters = await filtersResponse.json();
+          fillLocations(filters.locations);
+          fillCuisines(filters.cuisines);
+          if (locationSelect.options.length <= 1) {
+            setStatus("No locations are available in the restaurant table.", true);
+            return;
+          }
+
+          const count = Number(health.row_count);
+          const readyText = Number.isFinite(count)
+            ? `${count.toLocaleString("en-US")} restaurants loaded.`
+            : "Restaurant table is loaded.";
+          setStatus(readyText, false);
+          tableReady = true;
+        } catch {
+          setStatus("Could not reach the recommendation service. Check that it is running.", true);
+        } finally {
+          syncSubmit();
+        }
+      }
+
+      function syncLocationHint() {
+        locationHint.hidden = locationSelect.value !== "all";
+      }
+
+      function fillLocations(locations) {
+        const placeholder = locationSelect.querySelector("option");
+        locationSelect.replaceChildren(placeholder);
+        const all = document.createElement("option");
+        all.value = "all";
+        all.textContent = "All locations";
+        locationSelect.append(all);
+        for (const name of Array.isArray(locations) ? locations : []) {
+          if (typeof name !== "string" || !name.trim()) continue;
+          const option = document.createElement("option");
+          option.value = name;
+          option.textContent = name;
+          locationSelect.append(option);
+        }
+      }
+
+      function fillCuisines(cuisines) {
+        cuisineNames = (Array.isArray(cuisines) ? cuisines : []).filter(
+          (name) => typeof name === "string" && name.trim(),
+        );
+        closeCuisineList();
+      }
+
+      function matchingCuisines() {
+        const query = cuisineInput.value.trim().toLocaleLowerCase();
+        if (!query) return cuisineNames;
+        return cuisineNames.filter((name) => name.toLocaleLowerCase().includes(query));
+      }
+
+      function openCuisineList() {
+        const matches = matchingCuisines();
+        cuisineList.replaceChildren();
+        activeCuisineIndex = matches.length ? 0 : -1;
+        if (!matches.length) {
+          const empty = document.createElement("li");
+          empty.className = "combo-empty";
+          empty.textContent = "No matching cuisines. You can still type your own.";
+          cuisineList.append(empty);
+        } else {
+          const current = cuisineInput.value.trim();
+          matches.forEach((name, index) => {
+            const option = document.createElement("li");
+            option.className = "combo-option";
+            option.id = `cuisine-option-${index}`;
+            option.dataset.index = String(index);
+            option.setAttribute("role", "option");
+            option.textContent = name;
+            if (name.localeCompare(current, undefined, { sensitivity: "accent" }) === 0) {
+              option.classList.add("is-chosen");
+            }
+            cuisineList.append(option);
+          });
+        }
+        cuisineList.hidden = false;
+        cuisineList.scrollTop = 0;
+        cuisineInput.setAttribute("aria-expanded", "true");
+        syncActiveCuisine();
+      }
+
+      function closeCuisineList() {
+        if (cuisineList.hidden) return;
+        cuisineList.hidden = true;
+        cuisineList.replaceChildren();
+        cuisineInput.setAttribute("aria-expanded", "false");
+        cuisineInput.removeAttribute("aria-activedescendant");
+        activeCuisineIndex = -1;
+      }
+
+      function selectCuisine(name) {
+        cuisineInput.value = name;
+        closeCuisineList();
+        syncFeaturedCuisine();
+      }
+
+      function cuisineForRequest() {
+        const typed = cuisineInput.value.trim();
+        if (typed.toLocaleLowerCase() === "traditional south indian breakfast") return "South Indian";
+        return typed;
+      }
+
+      function syncFeaturedCuisine() {
+        const current = cuisineInput.value.trim().toLocaleLowerCase();
+        document.querySelectorAll(".cuisine-row").forEach((row) => {
+          const selected = row.dataset.cuisine.toLocaleLowerCase() === current;
+          row.classList.toggle("is-selected", selected);
+          row.setAttribute("aria-pressed", selected ? "true" : "false");
+        });
+      }
+
+      function showScreen(name) {
+        const results = name === "results";
+        preferencesScreen.hidden = results;
+        resultsScreen.hidden = !results;
+        window.scrollTo(0, 0);
+        const focusTarget = results ? resultsHeading : pageTitle;
+        if (focusTarget) focusTarget.focus({ preventScroll: true });
+      }
+
+      function openResults() {
+        showScreen("results");
+        if (!(history.state && history.state.screen === "results")) {
+          history.pushState({ screen: "results" }, "");
+        }
+      }
+
+      function onCuisineKeydown(event) {
+        const options = cuisineOptions();
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          event.preventDefault();
+          const wasHidden = cuisineList.hidden;
+          if (wasHidden) openCuisineList();
+          const current = cuisineOptions();
+          if (!current.length) return;
+          if (wasHidden && event.key === "ArrowUp") {
+            activeCuisineIndex = current.length - 1;
+          } else if (!wasHidden) {
+            const delta = event.key === "ArrowDown" ? 1 : -1;
+            const start = activeCuisineIndex < 0 ? -1 : activeCuisineIndex;
+            activeCuisineIndex = (start + delta + current.length) % current.length;
+          }
+          syncActiveCuisine();
+          if (current[activeCuisineIndex]) {
+            current[activeCuisineIndex].scrollIntoView({ block: "nearest" });
+          }
+          return;
+        }
+        if (event.key === "Escape") {
+          closeCuisineList();
+          return;
+        }
+        if (event.key === "Enter" && !cuisineList.hidden && options[activeCuisineIndex]) {
+          const chosen = options[activeCuisineIndex].textContent;
+          if (chosen.localeCompare(cuisineInput.value.trim(), undefined, { sensitivity: "accent" }) !== 0) {
+            event.preventDefault();
+            selectCuisine(chosen);
+          } else {
+            closeCuisineList();
+          }
+        }
+      }
+
+      function cuisineOptions() {
+        return [...cuisineList.querySelectorAll("[role='option']")];
+      }
+
+      function syncActiveCuisine() {
+        const options = cuisineOptions();
+        options.forEach((option, index) => {
+          const active = index === activeCuisineIndex;
+          option.classList.toggle("is-active", active);
+          option.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        const activeOption = options[activeCuisineIndex];
+        if (activeOption) cuisineInput.setAttribute("aria-activedescendant", activeOption.id);
+        else cuisineInput.removeAttribute("aria-activedescendant");
+      }
+
+      function applyBudgetRanges(lowMax, mediumMax) {
+        const low = finiteNumber(lowMax, DEFAULT_LOW);
+        const medium = finiteNumber(mediumMax, DEFAULT_MEDIUM);
+        document.getElementById("range-low").textContent = `≤ ${formatAmount(low)}`;
+        document.getElementById("range-medium").textContent = `≤ ${formatAmount(medium)}`;
+        document.getElementById("range-high").textContent = `above ${formatAmount(medium)}`;
+      }
+
+      async function showTopCuisine(name) {
+        if (inFlight) return;
+        selectCuisine(name);
+        if (!tableReady) {
+          showRequestError("Restaurant table is not loaded. Run scripts/prepare_data.py.");
+          return;
+        }
+
+        const cuisine = cuisineForRequest();
+        resultsHeading.textContent = `Top ${cuisine} restaurants in Bangalore`;
+        inFlight = true;
+        clearError();
+        clearResults();
+        loadingEl.hidden = false;
+        syncSubmit();
+        openResults();
+        resultsEl.classList.add("is-loading");
+        resultsEl.setAttribute("aria-busy", "true");
+        try {
+          const response = await fetch(
+            `/cuisines/top?cuisine=${encodeURIComponent(cuisine)}&limit=10`,
+          );
+          resultsEl.classList.remove("is-loading");
+          resultsEl.removeAttribute("aria-busy");
+          if (!response.ok) {
+            showRequestError(await errorMessage(response));
+            return;
+          }
+          const payload = await response.json();
+          renderResults(payload);
+          if (!errorEl.hidden) return;
+          const shown = cardsEl.children.length;
+          resultsHeading.textContent = shown
+            ? `Top ${shown} ${cuisine} restaurants in Bangalore`
+            : `${cuisine} restaurants in Bangalore`;
+        } catch {
+          resultsEl.classList.remove("is-loading");
+          resultsEl.removeAttribute("aria-busy");
+          showRequestError("Could not reach the recommendation service. Check that it is running and try again.");
+        } finally {
+          inFlight = false;
+          loadingEl.hidden = true;
+          resultsEl.classList.remove("is-loading");
+          resultsEl.removeAttribute("aria-busy");
+          syncSubmit();
+        }
+      }
+
+      async function onSubmit(event) {
+        event.preventDefault();
+        if (inFlight || !tableReady) return;
+
+        resultsHeading.textContent = "Recommendations";
+        const rating = Number(ratingInput.value);
+        const body = {
+          location: locationSelect.value,
+          budget: new FormData(form).get("budget"),
+          cuisine: cuisineForRequest(),
+          min_rating: Number.isFinite(rating) ? Math.round(rating * 10) / 10 : rating,
+          limit: 5,
+          expand_results: true,
+        };
+        const preferences = preferencesInput.value.trim();
+        if (preferences) body.additional_preferences = preferences;
+
+        inFlight = true;
+        clearError();
+        clearResults();
+        loadingEl.hidden = false;
+        syncSubmit();
+        openResults();
+        resultsEl.classList.add("is-loading");
+        resultsEl.setAttribute("aria-busy", "true");
+        try {
+          const response = await fetch("/recommendations", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          });
+          resultsEl.classList.remove("is-loading");
+          resultsEl.removeAttribute("aria-busy");
+          if (!response.ok) {
+            showRequestError(await errorMessage(response));
+            return;
+          }
+          renderResults(await response.json());
+        } catch {
+          resultsEl.classList.remove("is-loading");
+          resultsEl.removeAttribute("aria-busy");
+          showRequestError("Could not reach the recommendation service. Check that it is running and try again.");
+        } finally {
+          inFlight = false;
+          loadingEl.hidden = true;
+          resultsEl.classList.remove("is-loading");
+          resultsEl.removeAttribute("aria-busy");
+          syncSubmit();
+        }
+      }
+
+      function renderResults(payload) {
+        const recommendations = payload && Array.isArray(payload.recommendations) ? payload.recommendations : null;
+        if (!payload || typeof payload !== "object" || recommendations === null) {
+          showRequestError("The recommendation service returned an unexpected response.");
+          return;
+        }
+
+        clearError();
+        loadingEl.hidden = true;
+        const summary = text(payload.summary).trim();
+        summaryEl.textContent = summary;
+        summaryEl.hidden = summary.length === 0;
+        const cards = recommendations.filter((item) => item && typeof item === "object");
+        const requested = requestedCuisine(payload);
+        const photos = assignImages(cards, requested);
+        const citywide = payload.applied_filters && payload.applied_filters.location === "All locations";
+        cardsEl.replaceChildren(...cards.map((item, index) => renderCard(item, photos[index], citywide)));
+      }
+
+      // Each cuisine has its own plates. A photo is used once until that set runs
+      // out; a longer list, such as a top 10, repeats that cuisine's plates.
+      const IMAGE_POOLS = [
+        {
+          id: "south-indian",
+          keys: {
+            "south indian": 16, dosa: 16, idli: 14, andhra: 12, kerala: 12, tamil: 12,
+            chettinad: 12, mangalorean: 10, konkan: 8, "sri lankan": 7,
+          },
+          images: [
+            { src: "images/south-indian-pongal.jpg", alt: "Ven pongal with vada, sambar, and chutney", keys: { pongal: 8 } },
+            { src: "images/south-indian-idli.jpg", alt: "Idli and medu vada with sambar and chutneys", keys: { idli: 8 } },
+            { src: "images/south-indian-dosa.jpg", alt: "Masala dosa with filter coffee", keys: { dosa: 8 } },
+            { src: "images/south-indian-appam.jpg", alt: "Appam with vegetable stew", keys: { appam: 8 } },
+            { src: "images/south-indian-uttapam.jpg", alt: "Vegetable uttapam with sambar and chutney", keys: { uttapam: 8 } },
+          ],
+        },
+        {
+          id: "italian",
+          keys: { italian: 16, pizza: 16, pasta: 16, lasagna: 14, risotto: 14 },
+          images: [
+            { src: "images/italian-lasagna.jpg", alt: "Lasagna with basil", keys: { lasagna: 8 } },
+            { src: "images/italian-risotto.jpg", alt: "Mushroom risotto", keys: { risotto: 8 } },
+            { src: "images/italian-truffle-pasta.jpg", alt: "Truffle pasta", keys: { pasta: 4, truffle: 8 } },
+            { src: "images/italian-seafood.jpg", alt: "Seafood pasta", keys: { seafood: 8 } },
+            { src: "images/italian-pizza.jpg", alt: "Margherita pizza", keys: { pizza: 8 } },
+          ],
+        },
+        {
+          id: "north-indian",
+          fallback: true,
+          keys: {
+            "north indian": 16, mughlai: 12, punjabi: 14, kebab: 12, rajasthani: 8, kashmiri: 8,
+            indian: 6, gujarati: 7, bengali: 7, bihari: 6, oriya: 6, assamese: 6, goan: 6,
+            parsi: 6, sindhi: 6, "modern indian": 8, bohri: 6, "charcoal chicken": 7, "roast chicken": 6,
+            lucknowi: 8, awadhi: 8, "north eastern": 6,
+          },
+          images: [
+            { src: "images/north-indian.jpg", alt: "Butter chicken and naan" },
+            { src: "images/north-indian-dal.jpg", alt: "Dal makhani and naan" },
+            { src: "images/north-indian-paneer.jpg", alt: "Paneer tikka" },
+            { src: "images/north-indian-thali.jpg", alt: "North Indian thali" },
+            { src: "images/north-indian-chole.jpg", alt: "Chole bhature" },
+          ],
+        },
+        {
+          id: "chinese",
+          keys: {
+            chinese: 16, "indo chinese": 16, cantonese: 14, noodles: 14, momos: 14,
+            "pan asian": 10, asian: 6, tibetan: 8, vietnamese: 8, malaysian: 7, singaporean: 7,
+            indonesian: 7, mongolian: 7, burmese: 7, korean: 8, nepalese: 6,
+          },
+          images: [
+            { src: "images/noodles.jpg", alt: "Stir-fried noodles", keys: { noodles: 8 } },
+            { src: "images/chinese-fried-rice.jpg", alt: "Fried rice" },
+            { src: "images/chinese-dumplings.jpg", alt: "Steamed dumplings" },
+            { src: "images/chinese-manchurian.jpg", alt: "Gobi manchurian" },
+            { src: "images/chinese-spring-rolls.jpg", alt: "Spring rolls and soup" },
+          ],
+        },
+        {
+          id: "biryani",
+          keys: { biryani: 16, hyderabadi: 14 },
+          images: [
+            { src: "images/biryani.jpg", alt: "Chicken biryani" },
+            { src: "images/biryani-mutton.jpg", alt: "Mutton dum biryani" },
+            { src: "images/biryani-veg.jpg", alt: "Vegetable biryani" },
+            { src: "images/biryani-hyderabadi.jpg", alt: "Hyderabadi biryani" },
+            { src: "images/biryani-egg.jpg", alt: "Egg biryani" },
+          ],
+        },
+        {
+          id: "fast-food",
+          keys: {
+            burger: 16, american: 12, "hot dogs": 12, sandwich: 8, wraps: 10, "fast food": 16,
+            "finger food": 6, "bar food": 5, rolls: 4,
+          },
+          images: [
+            { src: "images/burger.jpg", alt: "Burger and fries" },
+            { src: "images/fast-food-chicken.jpg", alt: "Fried chicken and fries" },
+            { src: "images/fast-food-wrap.jpg", alt: "Grilled chicken wrap" },
+            { src: "images/fast-food-hotdog.jpg", alt: "Hot dogs and fries" },
+            { src: "images/fast-food-sliders.jpg", alt: "Cheeseburger sliders" },
+          ],
+        },
+        {
+          id: "street-food",
+          keys: { "street food": 16, chaat: 16, maharashtrian: 10, rolls: 6 },
+          images: [
+            { src: "images/street-food.jpg", alt: "Indian street snacks" },
+            { src: "images/street-pani-puri.jpg", alt: "Pani puri" },
+            { src: "images/street-pav-bhaji.jpg", alt: "Pav bhaji" },
+            { src: "images/street-samosa.jpg", alt: "Samosa chaat" },
+            { src: "images/street-vada-pav.jpg", alt: "Vada pav" },
+          ],
+        },
+        {
+          id: "cafe",
+          keys: { cafe: 16, coffee: 14, bakery: 14, sandwich: 4, tea: 4 },
+          images: [
+            { src: "images/cafe.jpg", alt: "Croissant and cappuccino" },
+            { src: "images/cafe-cheesecake.jpg", alt: "Cheesecake and cappuccino" },
+            { src: "images/cafe-sandwich.jpg", alt: "Club sandwich and iced latte" },
+            { src: "images/cafe-cinnamon.jpg", alt: "Cinnamon roll and espresso" },
+            { src: "images/cafe-pastry.jpg", alt: "Pastries and coffee" },
+          ],
+        },
+        {
+          id: "dessert",
+          keys: {
+            "bubble tea": 16, beverages: 12, desserts: 16, "ice cream": 16, juices: 8,
+            "drinks only": 10, mithai: 14, paan: 6, tea: 10,
+          },
+          images: [
+            { src: "images/bubble-tea.jpg", alt: "Iced bubble tea" },
+            { src: "images/dessert-mithai.jpg", alt: "Gulab jamun and rasmalai" },
+            { src: "images/dessert-icecream.jpg", alt: "Ice cream sundae" },
+            { src: "images/dessert-lava-cake.jpg", alt: "Chocolate lava cake" },
+            { src: "images/dessert-kulfi.jpg", alt: "Kulfi falooda" },
+          ],
+        },
+        {
+          id: "japanese",
+          keys: { japanese: 16, sushi: 16, ramen: 16 },
+          images: [
+            { src: "images/sushi.jpg", alt: "Sushi" },
+            { src: "images/japanese-ramen.jpg", alt: "Ramen" },
+            { src: "images/japanese-tempura.jpg", alt: "Tempura" },
+            { src: "images/japanese-sashimi.jpg", alt: "Salmon sashimi" },
+            { src: "images/japanese-katsu.jpg", alt: "Chicken katsu rice bowl" },
+          ],
+        },
+        {
+          id: "continental",
+          keys: {
+            continental: 16, european: 12, mediterranean: 10, spanish: 8, greek: 8, portuguese: 8,
+            steak: 14, bbq: 10, grill: 8, french: 10, british: 6, belgian: 6,
+            salad: 10, "healthy food": 8, vegan: 6,
+          },
+          images: [
+            { src: "images/continental-steak.jpg", alt: "Grilled steak" },
+            { src: "images/continental-roast.jpg", alt: "Roast chicken" },
+            { src: "images/continental-salad.jpg", alt: "Caesar salad" },
+            { src: "images/continental-soup.jpg", alt: "Mushroom soup" },
+            { src: "images/continental-salmon.jpg", alt: "Grilled salmon" },
+          ],
+        },
+        {
+          id: "thai",
+          keys: { thai: 16 },
+          images: [
+            { src: "images/thai-pad-thai.jpg", alt: "Pad thai" },
+            { src: "images/thai-green-curry.jpg", alt: "Thai green curry" },
+            { src: "images/thai-tom-yum.jpg", alt: "Tom yum soup" },
+            { src: "images/thai-basil.jpg", alt: "Thai basil chicken" },
+            { src: "images/thai-mango.jpg", alt: "Mango sticky rice" },
+          ],
+        },
+        {
+          id: "seafood",
+          keys: { seafood: 16 },
+          images: [
+            { src: "images/seafood-prawns.jpg", alt: "Butter garlic prawns" },
+            { src: "images/seafood-grilled-fish.jpg", alt: "Grilled fish" },
+            { src: "images/seafood-crab.jpg", alt: "Crab" },
+            { src: "images/seafood-calamari.jpg", alt: "Fried calamari" },
+            { src: "images/seafood-fish-curry.jpg", alt: "Fish curry and rice" },
+          ],
+        },
+        {
+          id: "mexican",
+          keys: { mexican: 16, "tex-mex": 16 },
+          images: [
+            { src: "images/mexican-tacos.jpg", alt: "Chicken tacos" },
+            { src: "images/mexican-burrito.jpg", alt: "Burrito" },
+            { src: "images/mexican-nachos.jpg", alt: "Loaded nachos" },
+            { src: "images/mexican-quesadilla.jpg", alt: "Quesadillas" },
+            { src: "images/mexican-enchilada.jpg", alt: "Enchiladas" },
+          ],
+        },
+        {
+          id: "arabian",
+          keys: {
+            arabian: 16, lebanese: 14, "middle eastern": 14, turkish: 12, iranian: 10,
+            afghan: 12, afghani: 12,
+          },
+          images: [
+            { src: "images/arabian-shawarma.jpg", alt: "Chicken shawarma plate" },
+            { src: "images/arabian-mezze.jpg", alt: "Hummus, falafel, and mezze" },
+            { src: "images/arabian-mandi.jpg", alt: "Lamb mandi" },
+            { src: "images/arabian-grill.jpg", alt: "Mixed grill kebabs" },
+            { src: "images/arabian-falafel.jpg", alt: "Falafel wrap" },
+          ],
+        },
+      ];
+
+      function requestedCuisine(payload) {
+        const applied = payload && payload.applied_filters && payload.applied_filters.cuisine;
+        if (typeof applied === "string" && applied.trim()) return applied.trim();
+        return cuisineInput.value.trim();
+      }
+
+      function phraseHas(text, keyword) {
+        const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        if (!new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`).test(text)) return false;
+        if (keyword === "indian" && /(^|[^a-z])(north|south) indian([^a-z]|$)/.test(text)) return false;
+        if (keyword === "asian" && /(^|[^a-z])pan asian([^a-z]|$)/.test(text)) return false;
+        if (keyword === "tea" && /(^|[^a-z])bubble tea([^a-z]|$)/.test(text)) return false;
+        return true;
+      }
+
+      function stableIndex(item, index) {
+        const key = String(item.id || item.name || index);
+        let hash = 0;
+        for (let i = 0; i < key.length; i += 1) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+        return hash;
+      }
+
+      function scoreText(value) {
+        return IMAGE_POOLS.map((pool) => {
+          let score = 0;
+          for (const [keyword, points] of Object.entries(pool.keys)) {
+            if (phraseHas(value, keyword)) score += points;
+          }
+          return score;
+        });
+      }
+
+      function poolScores(item, requested) {
+        const totals = IMAGE_POOLS.map(() => 0);
+        const add = (scores, weight) => {
+          scores.forEach((score, i) => {
+            totals[i] += score * weight;
+          });
+        };
+
+        // The cuisine the user asked for leads. Each of the restaurant's own
+        // cuisines is scored on its own, so a side item like desserts does not
+        // pile up past the main cuisine.
+        const requestWeight = item.matches_filters === false ? 1 : 4;
+        if (requested) add(scoreText(requested.toLowerCase()), requestWeight);
+
+        const bestCuisine = IMAGE_POOLS.map(() => 0);
+        const cuisines = Array.isArray(item.cuisines) ? item.cuisines : [];
+        for (const name of cuisines) {
+          if (typeof name !== "string" || !name.trim()) continue;
+          scoreText(name.trim().toLowerCase()).forEach((score, i) => {
+            if (score > bestCuisine[i]) bestCuisine[i] = score;
+          });
+        }
+        add(bestCuisine, 2);
+        if (item.name) add(scoreText(String(item.name).toLowerCase()), 2);
+        return totals;
+      }
+
+      function rankedPools(item, requested) {
+        const totals = poolScores(item, requested);
+        let best = 0;
+        for (const score of totals) if (score > best) best = score;
+        const ranked = IMAGE_POOLS.map((pool, i) => ({ pool, score: totals[i] }));
+        if (best === 0) {
+          ranked.sort((a, b) => Number(Boolean(b.pool.fallback)) - Number(Boolean(a.pool.fallback)));
+          return ranked.map((entry) => entry.pool);
+        }
+        return ranked
+          .filter((entry) => entry.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .map((entry) => entry.pool);
+      }
+
+      function pickFromPool(free, item, requested, index) {
+        const blob = [requested, ...(Array.isArray(item.cuisines) ? item.cuisines : []), item.name]
+          .filter((part) => typeof part === "string" && part.trim())
+          .join(" ")
+          .toLowerCase();
+        let best = 0;
+        const scored = free.map((image) => {
+          let score = 0;
+          if (image.keys) {
+            for (const [keyword, points] of Object.entries(image.keys)) {
+              if (phraseHas(blob, keyword)) score += points;
+            }
+          }
+          if (score > best) best = score;
+          return { image, score };
+        });
+        const tied = best > 0 ? scored.filter((entry) => entry.score === best) : scored;
+        return tied[stableIndex(item, index) % tied.length].image;
+      }
+
+      function assignImages(items, requested) {
+        const used = new Set();
+        return items.map((item, index) => {
+          const primary = rankedPools(item, requested)[0];
+          const free = primary.images.filter((image) => !used.has(image.src));
+          if (free.length) {
+            const pick = pickFromPool(free, item, requested, index);
+            used.add(pick.src);
+            return pick;
+          }
+          return primary.images[index % primary.images.length];
+        });
+      }
+
+      function renderCard(item, image, citywide) {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const photo = document.createElement("img");
+        photo.className = "card-photo";
+        photo.src = image.src;
+        photo.alt = image.alt;
+        photo.loading = "lazy";
+        photo.decoding = "async";
+        const media = document.createElement("div");
+        media.className = "card-media";
+        media.append(photo);
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const heading = document.createElement("div");
+        const name = document.createElement("h3");
+        name.textContent = text(item.name);
+        const place = document.createElement("p");
+        place.className = "place";
+        const where = text(item.location);
+        place.textContent = citywide && where ? `Go to ${where}` : where;
+        place.classList.toggle("is-destination", Boolean(citywide && where));
+        heading.append(name, place);
+        body.append(heading);
+
+        if (item.matches_filters === false) {
+          const note = document.createElement("p");
+          note.className = "also";
+          note.textContent = "Additional option in this location";
+          body.append(note);
+        }
+
+        const cuisines = Array.isArray(item.cuisines)
+          ? item.cuisines.filter((name) => typeof name === "string" && name.trim()).join(", ")
+          : "";
+        const facts = document.createElement("dl");
+        facts.className = "facts";
+        facts.append(
+          fact("Cuisine", cuisines),
+          fact("Rating", formatRating(item.rating), true),
+          fact("Cost for two", formatCost(item.cost_for_two)),
+        );
+        body.append(facts);
+
+        const explanation = document.createElement("div");
+        explanation.className = "explanation";
+        const explanationLabel = document.createElement("div");
+        explanationLabel.className = "explanation-label";
+        explanationLabel.textContent = "Explanation";
+        explanation.append(explanationLabel);
+        appendExplanation(explanation, text(item.explanation));
+        body.append(explanation);
+
+        card.append(media, body);
+        return card;
+      }
+
+      function appendExplanation(parent, value) {
+        const source = value.trim();
+        const match = source.match(/dishes liked by people\s*:/i);
+        const lead = match && match.index > 0 ? source.slice(0, match.index).trim() : "";
+        const dishes = match ? source.slice(match.index).trim() : "";
+        if (!match || !lead) {
+          const paragraph = document.createElement("p");
+          paragraph.textContent = source;
+          parent.append(paragraph);
+          return;
+        }
+        const details = document.createElement("p");
+        details.textContent = lead;
+        const liked = document.createElement("p");
+        liked.className = "explanation-dishes";
+        liked.textContent = dishes;
+        parent.append(details, liked);
+      }
+
+      function fact(label, value, rating) {
+        const row = document.createElement("div");
+        const term = document.createElement("dt");
+        term.textContent = label;
+        const detail = document.createElement("dd");
+        if (rating && value) {
+          const pill = document.createElement("span");
+          pill.className = "rating-pill";
+          pill.textContent = value;
+          detail.append(pill);
+        } else {
+          detail.textContent = value;
+        }
+        row.append(term, detail);
+        return row;
+      }
+
+      // Failed submits clear the previous summary and cards. Success replaces them.
+      function showRequestError(message) {
+        clearResults();
+        loadingEl.hidden = true;
+        errorEl.hidden = false;
+        errorEl.textContent = message;
+        openResults();
+      }
+
+      function clearError() {
+        errorEl.hidden = true;
+        errorEl.textContent = "";
+      }
+
+      function clearResults() {
+        summaryEl.textContent = "";
+        summaryEl.hidden = true;
+        cardsEl.replaceChildren();
+      }
+
+      function setStatus(message, warning) {
+        statusEl.hidden = false;
+        statusEl.textContent = message;
+        statusEl.classList.toggle("is-warning", warning);
+      }
+
+      async function errorMessage(response) {
+        let body = null;
+        try {
+          body = await response.json();
+        } catch {
+          body = null;
+        }
+        const detail = body && body.detail;
+        if (typeof detail === "string" && detail.trim()) return detail.trim();
+        if (Array.isArray(detail)) {
+          const parts = detail
+            .map((item) => {
+              if (!item || typeof item !== "object") return "";
+              const loc = Array.isArray(item.loc)
+                ? item.loc.filter((part) => part !== "body").join(".")
+                : "";
+              const msg = typeof item.msg === "string" ? item.msg : "Invalid value";
+              return loc ? `${loc}: ${msg}` : msg;
+            })
+            .filter(Boolean);
+          if (parts.length) return parts.join(" ");
+        }
+        return `Request failed (${response.status}).`;
+      }
+
+      function formatAmount(value) {
+        return Number(value).toLocaleString("en-US", { maximumFractionDigits: 0 });
+      }
+
+      function formatRating(value) {
+        const rating = Number(value);
+        if (!Number.isFinite(rating)) return "";
+        return rating.toFixed(1);
+      }
+
+      function formatCost(value) {
+        const amount = Number(value);
+        if (!Number.isFinite(amount)) return "";
+        return `₹${amount.toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;
+      }
+
+      function finiteNumber(value, fallback) {
+        const number = Number(value);
+        return Number.isFinite(number) ? number : fallback;
+      }
+
+      function text(value) {
+        return value == null ? "" : String(value);
+      }
+    </script>
+    <script>
+      (function () {
+        const intro = document.getElementById("intro");
+        const video = document.getElementById("intro-video");
+        const welcome = document.getElementById("intro-welcome");
+        const sound = document.getElementById("intro-sound");
+        const page = document.querySelector("main.page");
+        if (!intro || !video || !welcome || !page) return;
+
+        document.body.classList.add("intro-open");
+        page.inert = true;
+
+        let welcomed = false;
+
+        function showWelcome() {
+          if (welcomed) return;
+          welcomed = true;
+          intro.classList.add("is-welcome");
+          sound.hidden = true;
+          welcome.hidden = false;
+          window.requestAnimationFrame(() => welcome.classList.add("is-visible"));
+          welcome.focus({ preventScroll: true });
+        }
+
+        function enterApp() {
+          if (intro.classList.contains("is-leaving")) return;
+          intro.classList.add("is-leaving");
+          video.pause();
+          video.muted = true;
+          window.setTimeout(() => {
+            intro.remove();
+            document.body.classList.remove("intro-open");
+            page.inert = false;
+          }, 480);
+        }
+
+        welcome.addEventListener("click", enterApp);
+        video.addEventListener("ended", showWelcome);
+        video.addEventListener("error", showWelcome);
+        video.addEventListener("timeupdate", () => {
+          if (Number.isFinite(video.duration) && video.duration > 0 && video.currentTime >= video.duration - 0.2) {
+            showWelcome();
+          }
+        });
+        sound.addEventListener("click", async () => {
+          video.muted = false;
+          video.volume = 1;
+          try {
+            await video.play();
+          } catch {
+            /* the clip is already running */
+          }
+          sound.hidden = true;
+        });
+
+        window.setTimeout(() => {
+          if (!welcomed && video.currentTime < 0.15) showWelcome();
+        }, 12000);
+
+        video.volume = 1;
+        video.muted = false;
+        video.play().then(() => {
+          sound.hidden = true;
+        }).catch(() => {
+          video.muted = true;
+          video.play().then(() => {
+            sound.hidden = false;
+          }).catch(showWelcome);
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,533 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Restaurant recommendations</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=EB+Garamond:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-bright": "#3c3936",
+            "on-error-container": "#ffdad6",
+            "secondary-container": "#7c3127",
+            "on-tertiary-fixed": "#001f26",
+            "surface-container": "#221f1d",
+            "surface-tint": "#ffb4a8",
+            "on-secondary-container": "#ff9f91",
+            "surface-container-low": "#1e1b19",
+            "secondary-fixed-dim": "#ffb4a8",
+            "on-tertiary": "#003640",
+            "primary": "#ffb4a8",
+            "outline": "#a98984",
+            "background": "#151311",
+            "surface-container-lowest": "#100e0c",
+            "on-surface-variant": "#e2beb9",
+            "outline-variant": "#5a413d",
+            "on-tertiary-container": "#002e38",
+            "on-secondary": "#5c1911",
+            "inverse-surface": "#e8e1dd",
+            "inverse-on-surface": "#33302d",
+            "surface-container-highest": "#373432",
+            "tertiary-fixed": "#acedff",
+            "secondary": "#ffb4a8",
+            "surface-variant": "#373432",
+            "primary-fixed-dim": "#ffb4a8",
+            "surface-dim": "#151311",
+            "tertiary-fixed-dim": "#6ed4ee",
+            "primary-fixed": "#ffdad5",
+            "on-tertiary-fixed-variant": "#004e5c",
+            "on-primary-container": "#5c0000",
+            "on-secondary-fixed-variant": "#792f25",
+            "primary-container": "#f95b49",
+            "on-primary-fixed": "#410000",
+            "surface-container-high": "#2c2927",
+            "on-background": "#e8e1dd",
+            "error": "#ffb4ab",
+            "on-primary": "#690001",
+            "on-error": "#690005",
+            "inverse-primary": "#b3291d",
+            "tertiary-container": "#2b9db6",
+            "tertiary": "#6ed4ee",
+            "on-secondary-fixed": "#3e0402",
+            "surface": "#151311",
+            "error-container": "#93000a",
+            "on-primary-fixed-variant": "#900c07",
+            "secondary-fixed": "#ffdad5",
+            "on-surface": "#e8e1dd"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1.5rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "display-lg": ["EB Garamond"],
+            "headline-sm": ["EB Garamond"],
+            "title-md": ["DM Sans"],
+            "eyebrow": ["DM Sans"],
+            "headline-md": ["EB Garamond"],
+            "display-lg-mobile": ["EB Garamond"],
+            "body-md": ["DM Sans"],
+            "headline-lg-mobile": ["EB Garamond"],
+            "label-lg": ["DM Sans"],
+            "label-sm": ["DM Sans"],
+            "body-lg": ["DM Sans"],
+            "headline-lg": ["EB Garamond"]
+          },
+          "fontSize": {
+            "display-lg": ["48px", { "lineHeight": "54px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "headline-sm": ["22px", { "lineHeight": "28px", "fontWeight": "500" }],
+            "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "eyebrow": ["11px", { "lineHeight": "14px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.005em", "fontWeight": "500" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "500" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: #2c2927;
+      border: 1px solid #5a413d;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -7px;
+      background-color: #f95b49;
+      height: 18px;
+      width: 18px;
+      border-radius: 9999px;
+      border: 2px solid #e8e1dd;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: #2c2927;
+      border: 1px solid #5a413d;
+    }
+    input[type="range"]::-moz-range-thumb {
+      background-color: #f95b49;
+      height: 18px;
+      width: 18px;
+      border-radius: 9999px;
+      border: 2px solid #e8e1dd;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-container selection:text-on-surface">
+<main class="max-w-[1280px] mx-auto px-6 py-14 space-y-10">
+<!-- 1. Masthead -->
+<header class="space-y-3">
+<p class="font-eyebrow text-eyebrow uppercase text-primary-container">From the catalog</p>
+<h1 class="font-display-lg text-display-lg text-on-surface">Restaurant recommendations</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
+        Choose a location, budget, and cuisine. Each result is a real restaurant from the cleaned table, with a short explanation of why it fits. All locations searches every area for that cuisine and shows where to go.
+      </p>
+</header>
+<!-- 2. Status line -->
+<div>
+<div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label-sm text-label-sm">
+        51,217 restaurants loaded.
+      </div>
+</div>
+<!-- Two-column layout -->
+<div class="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-8 items-start">
+<!-- Left Column: Form & Recommendations -->
+<div class="space-y-10 min-w-0">
+<!-- 3. Preference form -->
+<section class="bg-surface-container-low border border-outline-variant rounded p-8 shadow-lg space-y-7">
+<!-- Location -->
+<div class="space-y-2">
+<label class="block font-label-lg text-label-lg text-on-surface" for="location-select">Location</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container border border-outline-variant rounded px-4 py-3 text-on-surface font-body-md text-body-md focus:outline-none focus:border-primary-container transition-colors" id="location-select">
+<option selected="" value="Koramangala">Koramangala</option>
+<option value="Indiranagar">Indiranagar</option>
+<option value="Jayanagar">Jayanagar</option>
+<option value="All locations">All locations</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl">expand_more</span>
+</div>
+</div>
+<!-- Cuisine -->
+<div class="space-y-2">
+<label class="block font-label-lg text-label-lg text-on-surface" for="cuisine-input">Cuisine</label>
+<div class="relative">
+<input class="w-full bg-surface-container border border-outline-variant rounded px-4 py-3 text-on-surface placeholder-on-surface-variant/60 font-body-md text-body-md focus:outline-none focus:border-primary-container transition-colors" id="cuisine-input" placeholder="Type a cuisine, such as Chinese" type="text" value="South Indian">
+<!-- Open suggestion list -->
+<ul class="mt-1.5 bg-surface-container border border-outline-variant rounded overflow-hidden divide-y divide-outline-variant/50 shadow-md">
+<li class="px-4 py-2.5 bg-surface-container-high text-on-surface font-body-md text-body-md flex items-center justify-between cursor-pointer">
+<span>South Indian</span>
+<span class="material-symbols-outlined text-primary-container text-base">check</span>
+</li>
+<li class="px-4 py-2.5 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-md text-body-md cursor-pointer transition-colors">Andhra</li>
+<li class="px-4 py-2.5 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-md text-body-md cursor-pointer transition-colors">Kerala</li>
+<li class="px-4 py-2.5 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-md text-body-md cursor-pointer transition-colors">Chettinad</li>
+<li class="px-4 py-2.5 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-md text-body-md cursor-pointer transition-colors">Tamil</li>
+<li class="px-4 py-2.5 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-md text-body-md cursor-pointer transition-colors">Mangalorean</li>
+</ul>
+</div>
+</div>
+<!-- Budget -->
+<div class="space-y-2.5">
+<span class="block font-label-lg text-label-lg text-on-surface">Budget</span>
+<div class="grid grid-cols-3 gap-4" id="budget-group">
+<button class="budget-card text-left p-4 rounded bg-surface-container-low border border-outline-variant hover:border-outline transition-colors" data-budget="low" type="button">
+<span class="block font-label-lg text-label-lg text-on-surface">Low</span>
+<span class="block font-body-md text-body-md text-on-surface-variant mt-0.5">≤ 500</span>
+</button>
+<button class="budget-card text-left p-4 rounded bg-surface-container border-2 border-primary-container transition-colors" data-budget="medium" type="button">
+<span class="block font-label-lg text-label-lg text-on-surface">Medium</span>
+<span class="block font-body-md text-body-md text-on-surface-variant mt-0.5">≤ 1,500</span>
+</button>
+<button class="budget-card text-left p-4 rounded bg-surface-container-low border border-outline-variant hover:border-outline transition-colors" data-budget="high" type="button">
+<span class="block font-label-lg text-label-lg text-on-surface">High</span>
+<span class="block font-body-md text-body-md text-on-surface-variant mt-0.5">above 1,500</span>
+</button>
+</div>
+</div>
+<!-- Minimum rating -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface" for="rating-slider">Minimum rating</label>
+<span class="font-label-lg text-label-lg text-on-surface" id="rating-value">4.0</span>
+</div>
+<input class="w-full" id="rating-slider" max="5" min="0" step="0.1" type="range" value="4.0">
+<p class="font-label-sm text-label-sm text-on-surface-variant">From 0 to 5, in steps of 0.1</p>
+</div>
+<!-- Additional preferences -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface" for="preferences-textarea">
+            Additional preferences <span class="text-on-surface-variant font-body-md text-body-md ml-1">optional</span>
+</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="char-counter">42 / 300</span>
+</div>
+<textarea class="w-full bg-surface-container border border-outline-variant rounded px-4 py-3 text-on-surface font-body-md text-body-md focus:outline-none focus:border-primary-container transition-colors resize-none" id="preferences-textarea" maxlength="300" rows="2">Family-friendly, quick service</textarea>
+</div>
+<!-- Submit button -->
+<button class="w-full rounded-full bg-primary-container text-on-surface font-label-lg text-label-lg py-3.5 px-6 hover:opacity-95 active:scale-[0.99] transition-all" type="button">
+        Show recommendations
+      </button>
+</section>
+<!-- 4. Results -->
+<section class="space-y-6 pt-2">
+<div class="space-y-3">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Recommendations</h2>
+<div class="bg-surface-container border border-outline-variant rounded px-5 py-3.5 text-on-surface-variant font-body-md text-body-md">
+          These five sit inside your budget in Koramangala, all rated 4.0 or higher, and lean toward a relaxed family meal rather than a long sit-down.
+        </div>
+</div>
+<div class="space-y-6">
+<!-- Card 1 -->
+<article class="bg-surface-container-low border border-outline-variant rounded overflow-hidden shadow-md flex flex-row">
+<div class="w-[46%] shrink-0">
+<img class="w-full h-[320px] object-cover" data-alt="An appetizing overhead shot of a crispy golden South Indian masala dosa served on a traditional steel plate alongside a frothy brass tumbler of filter coffee and vibrant bowls of coconut and tomato chutneys. Warm, intimate candlelit restaurant lighting highlights the rich textures of the food against a dark, warm-toned wooden table, creating a refined culinary editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkHrBroTW5XcXQSXd9Xd41sCfQHPjYkbNQjrEIjpspnkuWiYiUHB407BhesUXkGrE3DOGbHZ-wwWf0VwWDtbfCYRKj260CQggp_afWZ6JBXxsZSJRQZW7gAmP9N4e4yJWH5PXnj_xJ5rGUaJZsJaUFrd1joy8mQUB4HLBxCWWx7CtqxGSpS0aZ6Eh0dhemPaXnJDHZsN_jc6XgIQb1Q-uY0aViONtcy8xU7n51dA">
+</div>
+<div class="w-[54%] p-7 flex flex-col justify-between">
+<div class="space-y-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">CTR</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Koramangala</p>
+</div>
+<div class="grid grid-cols-3 gap-4 pt-4 border-t border-outline-variant/60">
+<div class="space-y-1">
+<span class="block font-eyebrow text-eyebrow uppercase text-on-surface-variant">CUISINE</span>
+<span class="block font-body-md text-body-md text-on-surface">South Indian</span>
+</div>
+<div class="space-y-1">
+<span class="block font-eyebrow text-eyebrow uppercase text-on-surface-variant">RATING</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-surface font-label-sm text-label-sm">4.6</span>
+</div>
+<div class="space-y-1">
+<span class="block font-eyebrow text-eyebrow uppercase text-on-surface-variant">COST FOR TWO</span>
+<span class="block font-body-md text-body-md text-on-surface">₹400</span>
+</div>
+</div>
+<div class="space-y-1.5 pt-4 border-t border-outline-variant/60">
+<span class="block font-eyebrow text-eyebrow uppercase text-on-surface-variant">EXPLANATION</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                A classic dosa counter with fast service and mild spice, easy for a family that wants South Indian without a long wait.
+              </p>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="bg-surface-container-low border border-outline-variant rounded overflow-hidden shadow-md flex flex-row">
+<div class="w-[46%] shrink-0">
+<img class="w-full h-[320px] object-cover" data-alt="A three-quarter editorial food photograph of fluffy steamed idli and a crisp golden medu vada served with a steaming bowl of aromatic sambar and fresh white coconut chutney. Soft, warm directional lighting illuminates the dishes on a dark rustic surface, evoking a cozy, authentic South Indian dining room atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCklFsnXxrhNBxlxly7Fnm41ybtHmtvxGD3pndG8fub9RnCAwNfVDixK2j2hl4mTYr5XV5NyuYecthyuycN5oO-3Ah_9PPKd6QASUkJZlrGbwGq8pPfrNoMQz2uFBRyzkYdWwZISrBvUG9EJvB0mz9HmOpD_DNYc6--l5wD3wx6mNXyU2YUQHQKIpoHTrjCznjsuf6l359DBWQQX49q_hdNkIh6mqdG-agivzU7ag">
+</div>
+<div class="w-[54%] p-7 flex flex-col justify-between">
+<div class="space-y-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Vidyarthi Bhavan</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Koramangala</p>
+</div>
+<div class="grid grid-cols-3 gap-4 pt-4 border-t border-outline-variant/60">
+<div class="space-y-1">
+<span class="block font-eyebrow text-eyebrow uppercase text-on-surface-variant">CUISINE</span>
+<span class="block font-body-md text-body-md text-on-surface">South Indian</span>
+</div>
+<div class="space-y-1">
+<span class="block font-eyebrow text-eyebrow uppercase text-on-surface-variant">RATING</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-surface font-label-sm text-label-sm">4.4</span>
+</div>
+<div class="space-y-1">
+<span class="block font-eyebrow text-eyebrow uppercase text-on-surface-variant">COST FOR TWO</span>
+<span class="block font-body-md text-body-md text-on-surface">₹300</span>
+</div>
+</div>
+<div class="space-y-1.5 pt-4 border-t border-outline-variant/60">
+<span class="block font-eyebrow text-eyebrow uppercase text-on-surface-variant">EXPLANATION</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Soft idli and crisp vada at a low price, with a simple room that works for parents and kids.
+              </p>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="bg-surface-container-low border border-outline-variant rounded overflow-hidden shadow-md flex flex-row">
+<div class="w-[46%] shrink-0">
+<img class="w-full h-[320px] object-cover" data-alt="An overhead culinary photograph of a thick, golden vegetable uttapam topped with finely chopped onions, tomatoes, and fresh cilantro, accompanied by small bowls of spiced chutney. Warm, low-key ambient lighting highlights the vibrant vegetables against a dark slate background, matching a refined dark-mode editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuEycIkmby1i4XJqcD6HLlMNq0d3hvu3FcyPaI0Fnvzb0o4Pfi7Q_64ybCtqq0xHAjRYL-cVIfHI2sPzk_YLOAim4m-dIjMQcqYV_7T2ezz90d03pLuYeSZZ3LrIv-0dRCtQAoPk-10XpZpYjf0wa5iw3C1XmkcXSS9BvOiITsHmz-oV0szoRgXTwoa370AF1GxUHgyBoVldTMWNxSnDcaworAvSzkl4FNQfAu-Q">
+</div>
+<div class="w-[54%] p-7 flex flex-col justify-between">
+<div class="space-y-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">South Indies</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Koramangala</p>
+</div>
+<div class="grid grid-cols-3 gap-4 pt-4 border-t border-outline-variant/60">
+<div class="space-y-1">
+<span class="block font-eyebrow text-eyebrow uppercase text-on-surface-variant">CUISINE</span>
+<span class="block font-body-md text-body-md text-on-surface">South Indian, Kerala</span>
+</div>
+<div class="space-y-1">
+<span class="block font-eyebrow text-eyebrow uppercase text-on-surface-variant">RATING</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-surface font-label-sm text-label-sm">4.3</span>
+</div>
+<div class="space-y-1">
+<span class="block font-eyebrow text-eyebrow uppercase text-on-surface-variant">COST FOR TWO</span>
+<span class="block font-body-md text-body-md text-on-surface">₹900</span>
+</div>
+</div>
+<div class="space-y-1.5 pt-4 border-t border-outline-variant/60">
+<span class="block font-eyebrow text-eyebrow uppercase text-on-surface-variant">EXPLANATION</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                A slightly calmer dining room if the group wants uttapam and stew rather than a quick counter meal.
+              </p>
+</div>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="bg-surface-container-low border border-outline-variant rounded overflow-hidden shadow-md flex flex-row">
+<div class="w-[46%] shrink-0">
+<img class="w-full h-[320px] object-cover" data-alt="A three-quarter editorial shot of lacy, soft-centered Kerala appam paired with a rich, creamy coconut milk vegetable stew garnished with curry leaves. Gentle, warm candlelit-style lighting brings out the comforting textures on a dark earthenware plate, set against a muted dark brown tabletop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfreuvWkNi6FkjY-N8xUUv7L7t4GBlEDZg8CR8XwWEYg27tNWAfPuMqbac5x7KisSsKIBx7CB7nLeMzidjqJL1dVp2gmMTxJ0LNuxhcOBaqhzcAPb7MTrglfI6lJuY_CXjAYh2M05iSRABlc45eEiFA2ITsbkvPBWK03-b3kz4_S9Edj3cU6CGbb2rYKV_7AFQ9Mzo8EAACRWAVkUaUDHOSDg6o7GrfwvIQsberA">
+</div>
+<div class="w-[54%] p-7 flex flex-col justify-between">
+<div class="space-y-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Kappa Chakka Kandhari</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Koramangala</p>
+</div>
+<div class="grid grid-cols-3 gap-4 pt-4 border-t border-outline-variant/60">
+<div class="space-y-1">
+<span class="block font-eyebrow text-eyebrow uppercase text-on-surface-variant">CUISINE</span>
+<span class="block font-body-md text-body-md text-on-surface">Kerala, South Indian</span>
+</div>
+<div class="space-y-1">
+<span class="block font-eyebrow text-eyebrow uppercase text-on-surface-variant">RATING</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-surface font-label-sm text-label-sm">4.5</span>
+</div>
+<div class="space-y-1">
+<span class="block font-eyebrow text-eyebrow uppercase text-on-surface-variant">COST FOR TWO</span>
+<span class="block font-body-md text-body-md text-on-surface">₹1,400</span>
+</div>
+</div>
+<div class="space-y-1.5 pt-4 border-t border-outline-variant/60">
+<span class="block font-eyebrow text-eyebrow uppercase text-on-surface-variant">EXPLANATION</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Kerala plates with appam and stew, still inside the medium budget, for a slower family dinner.
+              </p>
+</div>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="bg-surface-container-low border border-outline-variant rounded overflow-hidden shadow-md flex flex-row">
+<div class="w-[46%] shrink-0">
+<img class="w-full h-[320px] object-cover" data-alt="An appetizing overhead food photograph of warm, comforting ven pongal glistening with ghee and whole black peppercorns, served alongside a crispy golden vada and coconut chutney. Soft, warm directional lighting creates a rich, inviting mood on a dark wooden dining table." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAe2wnNnTKkmI-ceKTrCJn4aifdvCd_5FJ1omkB43Z5gtV4LfWqquMfL24G0RUkWV-QEyu9CUn5CxNVNcXTuB9f6KF51dhDPnbZqV50frk9adupqNgT6XB_AYLO3Oc11-o1uVtOVivqtiRl3-FLtUNzgpq2qaMTy4cKwfFW0P_6mUHy49MzxkIdFc-0ZHnMpSkDKPUq3HQ993YjXhxMPO7MJxovt1r-pXB1kNMVA">
+</div>
+<div class="w-[54%] p-7 flex flex-col justify-between">
+<div class="space-y-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Udupi Grand</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Koramangala</p>
+</div>
+<div class="space-y-3">
+<p class="font-label-sm text-label-sm text-primary-container">Additional option in this location</p>
+<div class="grid grid-cols-3 gap-4 pt-3 border-t border-outline-variant/60">
+<div class="space-y-1">
+<span class="block font-eyebrow text-eyebrow uppercase text-on-surface-variant">CUISINE</span>
+<span class="block font-body-md text-body-md text-on-surface">South Indian</span>
+</div>
+<div class="space-y-1">
+<span class="block font-eyebrow text-eyebrow uppercase text-on-surface-variant">RATING</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-surface font-label-sm text-label-sm">4.1</span>
+</div>
+<div class="space-y-1">
+<span class="block font-eyebrow text-eyebrow uppercase text-on-surface-variant">COST FOR TWO</span>
+<span class="block font-body-md text-body-md text-on-surface">₹600</span>
+</div>
+</div>
+</div>
+<div class="space-y-1.5 pt-4 border-t border-outline-variant/60">
+<span class="block font-eyebrow text-eyebrow uppercase text-on-surface-variant">EXPLANATION</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                A nearby vegetarian option if the first four are full, still within the rating and budget.
+              </p>
+</div>
+</div>
+</article>
+</div>
+</section>
+</div>
+<!-- Right Column: Recommended Cuisines Sidebar -->
+<aside class="w-full lg:w-[300px] shrink-0 lg:sticky lg:top-8 bg-surface-container-low border border-outline-variant rounded p-6 shadow-lg space-y-5">
+<div class="space-y-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Cuisines Recommendation</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Quickly filter by cuisine</p>
+</div>
+<div class="space-y-2.5" id="sidebar-cuisine-list">
+<button class="cuisine-row w-full flex items-center gap-3 p-2.5 rounded bg-surface-container border border-outline-variant/70 hover:border-outline transition-colors text-left" data-cuisine="Italian" type="button">
+<img alt="Italian" class="w-9 h-9 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw8LPoraunq2Hd_YTtri-FcY54bbZkMUFUjc-srmXTlhQezb89LWqze_uMTy4LTLw7hFBJEL9WUqZmKMZQ3q9ZvaQDliTpZK5cL6m6mFd83FYQ9qLhgeZsMYYhOx9sTic5qJqwlddDRl__ZNXfwSc2DUTsS2fDDu1Lfus_C1WfYOLtVNboot7wqtiC4W_2VMSoqhQLj1_rJ1gzS_xEscAwpbTBz3zjQo1zWXc9OQ">
+<span class="font-label-lg text-label-lg text-on-surface-variant leading-tight">Italian</span>
+</button>
+<button class="cuisine-row w-full flex items-center gap-3 p-2.5 rounded bg-surface-container border border-outline-variant/70 hover:border-outline transition-colors text-left" data-cuisine="American" type="button">
+<img alt="American" class="w-9 h-9 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaBDKVnlzuiLVJD75rSl5AmTABQdME_d97cylCKjwlH2UoNIguPds2siGRho_Ig39JyfY43yIDLlVByPHnqoitZQ5DdSfejeqOlkRKiQVzCtOWd8s_CnAKMo6GJZmz8BAC_ifIxW-a_fjRqsrHSnSbrRPaEyIqcRXmrp4NmolysR3OpPIkHwEVxeeqs0A6T2-Q8EUTVRU4Ps9eaLxkdHJYXeyExz1ZfhXjKELEdA">
+<span class="font-label-lg text-label-lg text-on-surface-variant leading-tight">American</span>
+</button>
+<button class="cuisine-row w-full flex items-center gap-3 p-2.5 rounded bg-surface-container border border-outline-variant/70 hover:border-outline transition-colors text-left" data-cuisine="Japanese" type="button">
+<img alt="Japanese" class="w-9 h-9 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW5umdgz3uowWWuHHikK8atYmRGea6Vm8K7qKrE-5ezJnDANt9KeC4DEQ9RM5nnzap9KNEdatwtRLLAQTImQpgLPXHklSg7KzGf42edl6r8fDpcr2VBU0w2KqVjH3l7Nm_4cijxUVKzN0LOSWYY6FEZbMnmZ_u7eIAMpjV02_1I6pxWpe-vt7YoA1MX0sVz8RnpBH6j2Tf12GKc3JJq1FP-Un0_y_1MXP4GdUbgQ">
+<span class="font-label-lg text-label-lg text-on-surface-variant leading-tight">Japanese</span>
+</button>
+<button class="cuisine-row w-full flex items-center gap-3 p-2.5 rounded bg-surface-container border border-outline-variant/70 hover:border-outline transition-colors text-left" data-cuisine="Korean" type="button">
+<img alt="Korean" class="w-9 h-9 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5_AJkJOkWHb1E2dMFSl9ms6p4WFPaXIgBGmZxntM4HPXM5PZKa4JLEbLz8J4sANk4Thd63VWfOiEmCdRclO9KH_JOlgjel90yXy0OSHcmfxsWLpDoljnxtXNC9ixGYBpZBxiTwLdykrR0q35P8ESyNw3Mz_G8V1Qtk3NxDMXVfMBWlXfMU0IzbWTnOMJP91QqanEm3bR54IQTfLMk55C8pkDMxQ3XhSjRpe3DCQ">
+<span class="font-label-lg text-label-lg text-on-surface-variant leading-tight">Korean</span>
+</button>
+<button class="cuisine-row w-full flex items-center gap-3 p-2.5 rounded bg-surface-container border border-outline-variant/70 hover:border-outline transition-colors text-left" data-cuisine="Desserts" type="button">
+<img alt="Desserts" class="w-9 h-9 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8oNb8HKcKELXzaWj9wAKD-CjkhnQON8wWC8aPvI52ZZsGoNBm_kn5niTrB56y5XkGeC9ML47N2Ab8glnU5ACBiTseRZ0nDdPeKAW94USCeR9nX5Ph8LF07AAHsOCbISRTlDMT-nEXg4lBvsEO4rfV-vJfZTwJiKwolRYHvBbwcowh2cq_KgaCbp7gtLi2gEKHmzE5wu3QvB26lgAJAFOQP7kTaf1NEsNGK-mo7w">
+<span class="font-label-lg text-label-lg text-on-surface-variant leading-tight">Desserts</span>
+</button>
+<button class="cuisine-row w-full flex items-center gap-3 p-2.5 rounded bg-surface-container border border-outline-variant/70 hover:border-outline transition-colors text-left" data-cuisine="Traditional South Indian Breakfast Places" type="button">
+<img alt="Traditional South Indian Breakfast Places" class="w-9 h-9 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4Ohqb3DlXgkiwF97edpAoRfU7xx7vbDwM5kcaFFwpQDrJpatrXqbzipb3Fubh4apOQKD4bHa5DDnDTDZ8BvYUGqIfAsgF0VKktiwMB8kAe1TvYaf1OIgaIhgDg17Ktj_ODmP6PYb3AW4OWaA9mbtPAWC1Vl0dvRhFIkOSFTUme3q5qt6YIJKlQOa3KkGtgtqpO2CW9HFywIBH9W3XvZhQShsioO9iC2xRwYq47A">
+<span class="font-label-lg text-label-lg text-on-surface-variant leading-tight">Traditional South Indian Breakfast Places</span>
+</button>
+<button class="cuisine-row w-full flex items-center gap-3 p-2.5 rounded bg-surface-container border border-outline-variant/70 hover:border-outline transition-colors text-left" data-cuisine="North Indian" type="button">
+<img alt="North Indian" class="w-9 h-9 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA07BlBY-O7sI65C0nwli1Nwlwgi-p-Yhws4wsYEyTPiTclQcTjvaLu4DGmuizfE3Kx3IE67qBeVN8THzqXzASei1S8TLO-wuXOrWmbnmxm1nUOjxjKQC-2NS-8i6FTLD0p7KL55b11ZdiVFfUCWZE-DEqYOa8J0zFTd1668XMEJkzte7X6-fGMeT7Ok3wWn5uULoG1BRg3LqDgFbrL3qAWgcruMNqZD1F8O1MdQw">
+<span class="font-label-lg text-label-lg text-on-surface-variant leading-tight">North Indian</span>
+</button>
+<button class="cuisine-row w-full flex items-center gap-3 p-2.5 rounded bg-surface-container-high border-2 border-primary-container transition-colors text-left" data-cuisine="South Indian" type="button">
+<img alt="South Indian" class="w-9 h-9 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4poVtaCI0C76kKG9xk2SH_YShkEBKkb2tKZRxcHNeIKQxAfAXqVZP88M5ud2veHr6B467QKVm26jjcTHd6Z-XV-BJjkgZxEPzn_pPK7j3dQxRItL_npltlceALGEljzRy0i5UDxmpYCoCAnWeLJhIU8_IbQ-vBRwPMcBQxl_UajrQSQdU0SFoK1qughTRj_W4HRsnZQX6WnG5iJ-ryyAUNixhL5_v8L66nQYibA">
+<span class="font-label-lg text-label-lg text-on-surface leading-tight">South Indian</span>
+</button>
+<button class="cuisine-row w-full flex items-center gap-3 p-2.5 rounded bg-surface-container border border-outline-variant/70 hover:border-outline transition-colors text-left" data-cuisine="Beverages" type="button">
+<img alt="Beverages" class="w-9 h-9 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2H_721ez-eiaPvzPC0oIYr-E7t7w8JDHPu7i79RcA6mybldx2rIq0xTq0nkBsGRyTu89lIjDfUV1tmTPXwQOW9eY5mwh8bQj-CDLWWcM1t5iPH3LdIQebqew6fut8nqF4Nfpoai21Kz4ycmAxyXvaq-LNikvMohw1QpRUWpheQx5nt4L_dKm4M80PXdh3XGMEFSdGX0cYJwLArtcr1bzLdaK4ZfeprpyV3pLaOQ">
+<span class="font-label-lg text-label-lg text-on-surface-variant leading-tight">Beverages</span>
+</button>
+</div>
+</aside>
+</div>
+</main>
+<script>
+    const slider = document.getElementById('rating-slider');
+    const ratingValue = document.getElementById('rating-value');
+    slider.addEventListener('input', (e) => {
+      ratingValue.textContent = parseFloat(e.target.value).toFixed(1);
+    });
+
+    const textarea = document.getElementById('preferences-textarea');
+    const charCounter = document.getElementById('char-counter');
+    textarea.addEventListener('input', (e) => {
+      charCounter.textContent = `${e.target.value.length} / 300`;
+    });
+
+    const budgetCards = document.querySelectorAll('.budget-card');
+    budgetCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        budgetCards.forEach((c) => {
+          c.classList.remove('bg-surface-container', 'border-2', 'border-primary-container');
+          c.classList.add('bg-surface-container-low', 'border', 'border-outline-variant');
+        });
+        card.classList.remove('bg-surface-container-low', 'border', 'border-outline-variant');
+        card.classList.add('bg-surface-container', 'border-2', 'border-primary-container');
+      });
+    });
+
+    const cuisineRows = document.querySelectorAll('.cuisine-row');
+    const cuisineInput = document.getElementById('cuisine-input');
+    cuisineRows.forEach((row) => {
+      row.addEventListener('click', () => {
+        cuisineRows.forEach((r) => {
+          r.classList.remove('bg-surface-container-high', 'border-2', 'border-primary-container');
+          r.classList.add('bg-surface-container', 'border', 'border-outline-variant/70');
+          const badge = r.querySelector('span:first-child');
+          const icon = badge.querySelector('.material-symbols-outlined');
+          const label = r.querySelector('span:last-child');
+          badge.classList.remove('bg-primary-container');
+          badge.classList.add('bg-surface-container-high', 'border', 'border-outline-variant/60');
+          icon.classList.remove('text-on-surface');
+          icon.classList.add('text-on-surface-variant');
+          label.classList.remove('text-on-surface');
+          label.classList.add('text-on-surface-variant');
+        });
+
+        row.classList.remove('bg-surface-container', 'border', 'border-outline-variant/70');
+        row.classList.add('bg-surface-container-high', 'border-2', 'border-primary-container');
+        const badge = row.querySelector('span:first-child');
+        const icon = badge.querySelector('.material-symbols-outlined');
+        const label = row.querySelector('span:last-child');
+        badge.classList.remove('bg-surface-container-high', 'border', 'border-outline-variant/60');
+        badge.classList.add('bg-primary-container');
+        icon.classList.remove('text-on-surface-variant');
+        icon.classList.add('text-on-surface');
+        label.classList.remove('text-on-surface-variant');
+        label.classList.add('text-on-surface');
+
+        if (cuisineInput) {
+          cuisineInput.value = row.dataset.cuisine;
+        }
+      });
+    });
+  </script>
+
+
+</body></html>
