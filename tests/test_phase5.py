@@ -119,6 +119,24 @@ class Phase5HttpTests(unittest.TestCase):
         self.assertTrue(body["table_loaded"])
         self.assertGreater(body["row_count"], 0)
 
+    def test_vercel_frontend_can_call_the_api(self) -> None:
+        origin = "https://zomato-frontend-taupe.vercel.app"
+        health = self.client.get("/health", headers={"Origin": origin})
+        self.assertEqual(health.status_code, 200)
+        self.assertEqual(health.headers.get("access-control-allow-origin"), origin)
+
+        preflight = self.client.options(
+            "/recommendations",
+            headers={
+                "Origin": origin,
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        )
+        self.assertIn(preflight.status_code, (200, 204))
+        self.assertEqual(preflight.headers.get("access-control-allow-origin"), origin)
+        self.assertIn("POST", preflight.headers.get("access-control-allow-methods", "").upper())
+
     def test_missing_parquet_is_not_ready_and_recommendations_name_the_script(self) -> None:
         missing = ROOT / "data" / "missing-phase5.parquet"
         try:

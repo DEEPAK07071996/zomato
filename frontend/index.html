@@ -220,6 +220,12 @@
 
       const DEFAULT_LOW = 500;
       const DEFAULT_MEDIUM = 1500;
+      const API_ORIGIN = "https://zomato-production-58bcc328.up.railway.app";
+
+      function apiUrl(path) {
+        if (location.hostname.endsWith(".vercel.app")) return API_ORIGIN + path;
+        return path;
+      }
 
       let tableReady = false;
       let inFlight = false;
@@ -287,7 +293,7 @@
         tableReady = false;
         syncSubmit();
         try {
-          const healthResponse = await fetch("/health");
+          const healthResponse = await fetch(apiUrl("/health"));
           if (!healthResponse.ok) {
             setStatus(await errorMessage(healthResponse), true);
             return;
@@ -303,7 +309,7 @@
             return;
           }
 
-          const filtersResponse = await fetch("/filters");
+          const filtersResponse = await fetch(apiUrl("/filters"));
           if (!filtersResponse.ok) {
             setStatus(await errorMessage(filtersResponse), true);
             return;
@@ -518,7 +524,7 @@
         resultsEl.setAttribute("aria-busy", "true");
         try {
           const response = await fetch(
-            `/cuisines/top?cuisine=${encodeURIComponent(cuisine)}&limit=10`,
+            apiUrl(`/cuisines/top?cuisine=${encodeURIComponent(cuisine)}&limit=10`),
           );
           resultsEl.classList.remove("is-loading");
           resultsEl.removeAttribute("aria-busy");
@@ -572,7 +578,7 @@
         resultsEl.classList.add("is-loading");
         resultsEl.setAttribute("aria-busy", "true");
         try {
-          const response = await fetch("/recommendations", {
+          const response = await fetch(apiUrl("/recommendations"), {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body),
